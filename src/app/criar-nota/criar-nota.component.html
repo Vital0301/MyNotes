@@ -1,0 +1,43 @@
+<div class="d-flex justify-content-center align-items-center vh-100 bg-light">
+  <div class="card shadow" style="width: 28rem;">
+    <div class="card-body">
+      <h3 class="card-title text-center mb-3">Criar Nova Nota</h3>
+      <hr />
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <div class="mb-3">
+          <label for="titulo" class="form-label">Título</label>
+          <input id="titulo" type="text" class="form-control" placeholder="Título da nota" formControlName="titulo" />
+          <div *ngIf="titulo?.touched && titulo?.invalid" class="text-danger small mt-1">
+            Título é obrigatório (máx 200 caracteres).
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="conteudo" class="form-label">Conteúdo</label>
+          <textarea id="conteudo" class="form-control" rows="6" placeholder="Escreva aqui..." formControlName="conteudo"></textarea>
+          <div *ngIf="conteudo?.touched && conteudo?.invalid" class="text-danger small mt-1">
+            Conteúdo é obrigatório.
+          </div>
+        </div>
+
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="favorita" formControlName="favorita" />
+          <label class="form-check-label" for="favorita">
+            Marcar como favorita
+          </label>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-success" [disabled]="carregando">
+            {{ carregando ? 'Salvando...' : 'Salvar' }}
+          </button>
+        </div>
+
+        <div class="d-grid mt-2">
+          <a routerLink="/lista-notas" class="btn btn-secondary">Voltar para lista</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

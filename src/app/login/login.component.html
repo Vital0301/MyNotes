@@ -1,0 +1,48 @@
+<div class="login-bg d-flex justify-content-center align-items-center vh-100">
+  <div class="login-card shadow-lg">
+    <div class="login-art"></div>
+
+    <div class="card-body p-4">
+      <h3 class="login-title text-center mb-4">MyNotes</h3>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <!-- E-mail -->
+        <div class="mb-3 input-with-icon">
+          <i class="bi bi-person-fill icon"></i>
+          <input type="email" formControlName="email" class="form-control rounded-pill pl-5" id="email"
+                 placeholder="E-mail" required>
+          <small class="text-danger" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+            Por favor, insira um e-mail válido.
+          </small>
+        </div>
+
+        <!-- Senha -->
+        <div class="mb-3 input-with-icon">
+          <i class="bi bi-lock-fill icon"></i>
+          <input type="password" formControlName="senha" class="form-control rounded-pill pl-5" id="senha"
+                 placeholder="Senha" required>
+          <small class="text-danger" *ngIf="form.get('senha')?.invalid && form.get('senha')?.touched">
+            A senha é obrigatória.
+          </small>
+        </div>
+
+        <!-- Botão -->
+        <div class="d-grid gap-2 mb-3">
+          <button type="submit" [disabled]="form.invalid || loading()" class="btn btn-login btn-lg">
+            {{ loading() ? 'Entrando...' : 'Login' }}
+          </button>
+        </div>
+
+        <!-- Mensagem de erro -->
+        <div *ngIf="error()" class="alert alert-danger mt-2" role="alert">
+          {{ error() }}
+        </div>
+
+        <!-- Link criar conta -->
+        <div class="text-center">
+          <a (click)="redirecionaCadastro" class="text-muted small create-account">Criar Conta</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

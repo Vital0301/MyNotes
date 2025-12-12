@@ -1,0 +1,75 @@
+<div class="register-bg d-flex justify-content-center align-items-center vh-100">
+  <div class="register-card shadow-lg">
+    <div class="register-art"></div>
+
+    <div class="card-body p-4">
+      <h3 class="register-title text-center mb-2">Tecnologia Web 3</h3>
+      <h5 class="subtitle text-center mb-3">Criação de usuário</h5>
+      <hr />
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="mb-3 input-with-icon">
+          <i class="bi bi-envelope-fill icon" aria-hidden="true"></i>
+          <label for="email" class="form-label visually-hidden">E-mail</label>
+          <input type="email" class="form-control rounded-pill" id="email"
+                 placeholder="Digite seu email" required formControlName="email"
+                 (input)="validateEmail()">
+          <ul class="validation-list mt-2">
+            <li [ngClass]="{'valid': emailRules.confirm, 'invalid': !emailRules.confirm}">
+              Digite um e-mail válido
+            </li>
+          </ul>
+        </div>
+
+        <div class="mb-3 input-with-icon">
+          <i class="bi bi-lock-fill icon" aria-hidden="true"></i>
+          <label for="password" class="form-label visually-hidden">Senha</label>
+          <input type="password" class="form-control rounded-pill" id="password"
+                 placeholder="Digite sua senha" required
+                 formControlName="senha" (input)="validatePassword()">
+
+          <ul class="validation-list mt-2">
+            <li [ngClass]="{'valid': passwordRules.length, 'invalid': !passwordRules.length}">
+              1 - Ter entre 8 e 16 caracteres
+            </li>
+            <li [ngClass]="{'valid': passwordRules.number, 'invalid': !passwordRules.number}">
+              2 - Ter ao menos 1 número e 1 letra
+            </li>
+            <li [ngClass]="{'valid': passwordRules.uppercase, 'invalid': !passwordRules.uppercase}">
+              3 - Ter ao menos 1 letra maiúscula
+            </li>
+            <li [ngClass]="{'valid': passwordRules.special, 'invalid': !passwordRules.special}">
+              4 - Ter ao menos 1 caractere especial
+            </li>
+          </ul>
+        </div>
+
+        <div class="mb-3 input-with-icon">
+          <i class="bi bi-shield-lock-fill icon" aria-hidden="true"></i>
+          <label for="password-confirm" class="form-label visually-hidden">Confirme a senha</label>
+          <input type="password" class="form-control rounded-pill" id="password-confirm"
+                 placeholder="Confirme sua senha" required
+                 formControlName="verificaSenha" (input)="validatePasswordConfirm()">
+
+          <ul class="validation-list mt-2">
+            <li [ngClass]="{'valid': passwordRules.confirm, 'invalid': !passwordRules.confirm}">
+              A confirmação da senha deve ser igual à senha
+            </li>
+          </ul>
+        </div>
+
+        <div class="d-grid mt-3">
+          <button type="submit" class="btn btn-register" [disabled]="form.invalid">
+            Cadastrar
+          </button>
+        </div>
+
+        <div class="d-grid mt-2">
+          <a routerLink="/login" class="btn btn-secondary btn-outline-register">
+            Já possui conta? Acesse aqui!
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,87 @@
+.page-notes-bg {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #6b2a86 0%, #8e4aa1 35%, #e68aa3 100%);
+  display: flex;
+  justify-content: center;
+  padding: 40px 12px;
+}
+
+.editar-nota {
+    width: 100%;
+    max-width: 1150px;
+    background: rgba(255,255,255,0.96);
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 22px 40px rgba(0,0,0,0.22);
+}
+
+.editar-nota h3 {
+    font-weight: 700;
+    color: #2b0f2f;
+    letter-spacing: 0.3px;
+}
+
+.editar-nota .form-control {
+    background: #fce1ea;
+    border: none;
+    border-radius: 10px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    color: #3b0733;
+}
+
+.editar-nota .form-control:focus {
+    box-shadow: 0 0 8px rgba(142,74,161,0.4);
+    border: none;
+}
+
+.editar-nota .form-label {
+    color: #3b0733;
+    font-weight: 500;
+}
+
+.editar-nota .card {
+    border-radius: 14px !important;
+    border: none;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12) !important; 
+}
+
+.editar-nota .form-check-input:checked {
+    background-color: #8e4aa1;
+    border-color: #8e4aa1;
+}
+
+.editar-nota .btn-primary {
+    background: linear-gradient(90deg,#5a2a7a,#8c4da3);
+    border: none;
+    font-weight: 600;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(86,30,112,0.18);
+}
+
+.editar-nota .btn-primary:disabled {
+    opacity: .7;
+}
+
+.editar-nota .btn-secondary {
+    background: #ffffff;
+    border: 1px solid #d8d8d8;
+    color: #495057;
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+.editar-nota .btn-secondary:hover {
+    background: #f8f9fa;
+    border-color: #c4c4c4;
+    color: #212529;
+}
+
+.editar-nota .alert-danger {
+    border-radius: 10px;
+}
+
+@media (max-width: 576px) {
+    .editar-nota {
+        padding: 18px;
+    }
+}
